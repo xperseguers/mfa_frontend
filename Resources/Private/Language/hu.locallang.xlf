@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<xliff version="1.0">
+  <file source-language="en" datatype="plaintext" original="messages" date="2023-10-19T20:29:03Z" product-name="mfa_frontend" target-language="hu">
+    <header/>
+    <body>
+      <trans-unit id="qrImage" approved="yes">
+        <source>Google Authenticator QR-Code</source>
+        <target state="final">Google Authenticator QR-kód</target>
+      </trans-unit>
+      <trans-unit id="otp" approved="yes">
+        <source>One-time password</source>
+        <target state="final">Egyszeri jelszó</target>
+      </trans-unit>
+      <trans-unit id="backend.disableAuthenticator" approved="yes">
+        <source>To disable the Two-Factor Authentication, toggle the switch above off and enter a valid one-time password.</source>
+        <target state="final">A kétfaktoros hitelesítés letiltásához kapcsolja ki a fenti kapcsolót, és adjon meg egy érvényes egyszeri jelszót.</target>
+      </trans-unit>
+      <trans-unit id="totp.step1" approved="yes">
+        <source>Step 1</source>
+        <target state="final">1. lépés</target>
+      </trans-unit>
+      <trans-unit id="totp.step2" approved="yes">
+        <source>Step 2</source>
+        <target state="final">2. lépés</target>
+      </trans-unit>
+      <trans-unit id="totp.step3" approved="yes">
+        <source>Step 3</source>
+        <target state="final">3. lépés</target>
+      </trans-unit>
+      <trans-unit id="totp.step1.title" approved="yes">
+        <source>Scan the displayed QR code</source>
+        <target state="final">Olvassa be a megjelenített QR-kódot</target>
+      </trans-unit>
+      <trans-unit id="totp.step1.body" approved="yes">
+        <source>Scan this code with your OTP application (e.g., Google Authenticator).</source>
+        <target state="final">Olvassa be ezt a kódot az OTP-alkalmazásával (pl. Google Authenticator).</target>
+      </trans-unit>
+      <trans-unit id="totp.step2.title" approved="yes">
+        <source>Copy the shared secret</source>
+        <target state="final">Másolja ki a megosztott titkot</target>
+      </trans-unit>
+      <trans-unit id="totp.step2.body" approved="yes">
+        <source>You can also enter the shared secret manually in your OTP application or device.</source>
+        <target state="final">A megosztott titkot manuálisan is megadhatja az OTP-alkalmazásában vagy az eszközén.</target>
+      </trans-unit>
+      <trans-unit id="totp.step3.title" approved="yes">
+        <source>Enter the generated six-digit code</source>
+        <target state="final">Adja meg a generált hatjegyű kódot</target>
+      </trans-unit>
+      <trans-unit id="totp.step3.body" approved="yes">
+        <source>This code should now be displayed on your device or in your application.</source>
+        <target state="final">Ennek a kódnak most már meg kell jelennie az eszközén vagy az alkalmazásában.</target>
+      </trans-unit>
+      <trans-unit id="disable2FA" approved="yes">
+        <source>To disable the Two-Factor Authentication, enter a valid one-time password and click the DISABLE button.</source>
+        <target state="final">A kétfaktoros hitelesítés letiltásához adjon meg egy érvényes egyszeri jelszót, és kattintson a LETILTÁS gombra.</target>
+      </trans-unit>
+      <trans-unit id="success.title" approved="yes">
+        <source>Success!</source>
+        <target state="final">Sikeres!</target>
+      </trans-unit>
+      <trans-unit id="success.enable.body" approved="yes">
+        <source>Your account is now protected by a two-factor authentication.</source>
+        <target state="final">Fiókja mostantól kétfaktoros hitelesítéssel védett.</target>
+      </trans-unit>
+      <trans-unit id="success.disable.body" approved="yes">
+        <source>You disabled the two-factor authentication for your account.</source>
+        <target state="final">Letiltotta a kétfaktoros hitelesítést a fiókjához.</target>
+      </trans-unit>
+      <trans-unit id="action.enable" approved="yes">
+        <source>Enable</source>
+        <target state="final">Engedélyezés</target>
+      </trans-unit>
+      <trans-unit id="action.disable" approved="yes">
+        <source>Disable</source>
+        <target state="final">Letiltás</target>
+      </trans-unit>
+      <trans-unit id="validator.secret.tampered" approved="yes">
+        <source>The generated secret is invalid or has been tampered with.</source>
+        <target state="final">A generált titok érvénytelen, vagy illetéktelenül módosították.</target>
+      </trans-unit>
+      <trans-unit id="validator.otp.notvalid" approved="yes">
+        <source>The given one-time password is invalid or has expired.</source>
+        <target state="final">A megadott egyszeri jelszó érvénytelen vagy lejárt.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
