@@ -1,0 +1,109 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Call to an undefined static method TYPO3\\CMS\\Backend\\Form\\Element\\AbstractFormElement\:\:__construct\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: Classes/Backend/Form/Element/CheckboxElement.php
+
+		-
+			message: '#^Call to an undefined static method TYPO3\\CMS\\Backend\\Form\\Element\\AbstractFormElement\:\:__construct\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: Classes/Backend/Form/Element/TotpElement.php
+
+		-
+			message: '#^Call to method assignMultiple\(\) on an unknown class TYPO3\\CMS\\Fluid\\View\\StandaloneView\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Classes/Backend/Form/Element/TotpElement.php
+
+		-
+			message: '#^Call to method render\(\) on an unknown class TYPO3\\CMS\\Fluid\\View\\StandaloneView\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Classes/Backend/Form/Element/TotpElement.php
+
+		-
+			message: '#^Call to method setLayoutRootPaths\(\) on an unknown class TYPO3\\CMS\\Fluid\\View\\StandaloneView\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Classes/Backend/Form/Element/TotpElement.php
+
+		-
+			message: '#^Call to method setPartialRootPaths\(\) on an unknown class TYPO3\\CMS\\Fluid\\View\\StandaloneView\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Classes/Backend/Form/Element/TotpElement.php
+
+		-
+			message: '#^Call to method setTemplatePathAndFilename\(\) on an unknown class TYPO3\\CMS\\Fluid\\View\\StandaloneView\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Classes/Backend/Form/Element/TotpElement.php
+
+		-
+			message: '#^Class TYPO3\\CMS\\Fluid\\View\\StandaloneView not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Classes/Backend/Form/Element/TotpElement.php
+
+		-
+			message: '#^Method Causal\\MfaFrontend\\Backend\\Form\\Element\\TotpElement\:\:initializeStandaloneView\(\) has invalid return type TYPO3\\CMS\\Fluid\\View\\StandaloneView\.$#'
+			identifier: class.notFound
+			count: 2
+			path: Classes/Backend/Form/Element/TotpElement.php
+
+		-
+			message: '#^PHPDoc tag @var for variable \$templateView contains unknown class TYPO3\\CMS\\Fluid\\View\\StandaloneView\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Classes/Backend/Form/Element/TotpElement.php
+
+		-
+			message: '#^Access to undefined constant TYPO3\\CMS\\Core\\Messaging\\FlashMessage\:\:OK\.$#'
+			identifier: classConstant.notFound
+			count: 1
+			path: Classes/Controller/SetupController.php
+
+		-
+			message: '#^Call to an undefined static method TYPO3\\CMS\\Core\\Utility\\GeneralUtility\:\:hmac\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: Classes/Controller/SetupController.php
+
+		-
+			message: '#^Method Causal\\MfaFrontend\\Controller\\SetupController\:\:initializeFrontendUser\(\) should return Causal\\MfaFrontend\\Domain\\Model\\FrontendUser\|null but returns TYPO3\\CMS\\Extbase\\DomainObject\\DomainObjectInterface\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: Classes/Controller/SetupController.php
+
+		-
+			message: '#^Call to an undefined method TYPO3\\CMS\\Core\\DataHandling\\DataHandler\:\:recordInfo\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: Classes/Handler/TotpSetupHandler.php
+
+		-
+			message: '#^Call to an undefined static method TYPO3\\CMS\\Core\\Utility\\GeneralUtility\:\:_GP\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: Classes/Service/MfaAuthenticationService.php
+
+		-
+			message: '#^Trait Causal\\MfaFrontend\\Validation\\Validator\\Traits\\SetupFormValidatorPhp8Trait is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: Classes/Validation/Validator/Traits/SetupFormValidatorPhp8Trait.php
+
+		-
+			message: '#^Call to an undefined method Causal\\MfaFrontend\\ViewHelpers\\QrImageViewHelper\:\:registerUniversalTagAttributes\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: Classes/ViewHelpers/QrImageViewHelper.php
+
+		-
+			message: '#^Parameter \#2 \$attributeValue of method TYPO3Fluid\\Fluid\\Core\\ViewHelper\\TagBuilder\:\:addAttribute\(\) expects array\|bool\|string\|Traversable\|UnitEnum\|null, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: Classes/ViewHelpers/QrImageViewHelper.php
