@@ -21,6 +21,7 @@ use Causal\MfaFrontend\Domain\SecretFactory;
 use Causal\MfaFrontend\Handler\TotpSetupHandler;
 use Causal\MfaFrontend\Hook\DataHandler;
 use Causal\MfaFrontend\Service\MfaAuthenticationService;
+use TYPO3\CMS\Core\Upgrades\UpgradeWizardRegistry;
 use TYPO3\CMS\Install\Service\UpgradeWizardsService;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
@@ -56,7 +57,12 @@ class ExtensionWiringTest extends FunctionalTestCase
     #[Test]
     public function pluginsUpgradeWizardIsRegistered(): void
     {
-        $identifiers = array_column($this->get(UpgradeWizardsService::class)->getUpgradeWizardsList(), 'identifier');
+        if (class_exists(UpgradeWizardRegistry::class)) {
+            // TYPO3 v14+: the registry moved to EXT:core, UpgradeWizardsService is not public anymore
+            $identifiers = array_keys($this->get(UpgradeWizardRegistry::class)->getUpgradeWizards());
+        } else {
+            $identifiers = array_column($this->get(UpgradeWizardsService::class)->getUpgradeWizardsList(), 'identifier');
+        }
 
         self::assertContains('TxMfaFrontendPlugins', $identifiers);
     }
