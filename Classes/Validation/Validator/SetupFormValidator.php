@@ -18,18 +18,9 @@ declare(strict_types=1);
 namespace Causal\MfaFrontend\Validation\Validator;
 
 use Causal\MfaFrontend\Validation\Validator\Traits\SetupFormValidatorPhp8Trait;
-use TYPO3\CMS\Core\Information\Typo3Version;
 use TYPO3\CMS\Extbase\Validation\Validator\AbstractGenericObjectValidator;
-use TYPO3\CMS\Extbase\Validation\Validator\GenericObjectValidator;
 
-if ((new Typo3Version())->getMajorVersion() >= 12) {
-    class SetupFormValidator extends AbstractGenericObjectValidator
-    {
-        use SetupFormValidatorPhp8Trait;
-    }
-} else {
-    class SetupFormValidator extends GenericObjectValidator
-    {
-        use SetupFormValidatorPhp8Trait;
-    }
+class SetupFormValidator extends AbstractGenericObjectValidator
+{
+    use SetupFormValidatorPhp8Trait;
 }

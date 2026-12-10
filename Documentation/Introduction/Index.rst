@@ -12,7 +12,7 @@ What does it do?
 This extension adds support for Multi-Factor Authentication (MFA) to TYPO3's
 Frontend.
 
-It supports TYPO3 v10 LTS, v11 LTS and v12 LTS.
+It supports TYPO3 v12 LTS, v13 LTS and v14 LTS.
 
 MFA can be configured by editing a ``fe_users`` record in the TYPO3 Backend. A
 Frontend plugin is provided to allow users to configure their MFA settings

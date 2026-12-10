@@ -11,11 +11,6 @@ parameters:
         - Build/phpstan-bootstrap.php
     paths:
         - Classes/
-    excludePaths:
-        # Declares one variant of the class per TYPO3 version, the TYPO3 v11 variant extends
-        # a class which is final in the latest TYPO3 version
-        - Classes/Validation/Validator/SetupFormValidator.php
-        - Classes/Validation/Validator/Traits/SetupFormValidatorPhp8Trait.php
     treatPhpDocTypesAsCertain: false
     # Some baseline entries only exist for a given TYPO3 version of the CI matrix
     reportUnmatchedIgnoredErrors: false

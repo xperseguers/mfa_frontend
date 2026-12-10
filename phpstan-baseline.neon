@@ -61,12 +61,6 @@ parameters:
 			path: Classes/Backend/Form/Element/TotpElement.php
 
 		-
-			message: '#^Access to undefined constant TYPO3\\CMS\\Core\\Messaging\\FlashMessage\:\:OK\.$#'
-			identifier: classConstant.notFound
-			count: 1
-			path: Classes/Controller/SetupController.php
-
-		-
 			message: '#^Call to an undefined static method TYPO3\\CMS\\Core\\Utility\\GeneralUtility\:\:hmac\(\)\.$#'
 			identifier: staticMethod.notFound
 			count: 1
@@ -85,16 +79,10 @@ parameters:
 			path: Classes/Handler/TotpSetupHandler.php
 
 		-
-			message: '#^Call to an undefined static method TYPO3\\CMS\\Core\\Utility\\GeneralUtility\:\:_GP\(\)\.$#'
+			message: '#^Call to an undefined static method TYPO3\\CMS\\Core\\Utility\\GeneralUtility\:\:hmac\(\)\.$#'
 			identifier: staticMethod.notFound
 			count: 1
-			path: Classes/Service/MfaAuthenticationService.php
-
-		-
-			message: '#^Trait Causal\\MfaFrontend\\Validation\\Validator\\Traits\\SetupFormValidatorPhp8Trait is used zero times and is not analysed\.$#'
-			identifier: trait.unused
-			count: 1
-			path: Classes/Validation/Validator/Traits/SetupFormValidatorPhp8Trait.php
+			path: Classes/Validation/Validator/SetupFormValidator.php
 
 		-
 			message: '#^Call to an undefined method Causal\\MfaFrontend\\ViewHelpers\\QrImageViewHelper\:\:registerUniversalTagAttributes\(\)\.$#'

@@ -92,13 +92,7 @@ class TotpElement extends ParentTotpElementClass
             }
         }
 
-        if ((new Typo3Version())->getMajorVersion() >= 12) {
-            $resultArray['javaScriptModules'][] = JavaScriptModuleInstruction::create('@causal/mfa-frontend/totp-element.js');
-        } else {
-            $resultArray['requireJsModules']['locationMap'] = [
-                'TYPO3/CMS/MfaFrontend/Backend/TotpElement' => 'function(TotpElement) {}',
-            ];
-        }
+        $resultArray['javaScriptModules'][] = JavaScriptModuleInstruction::create('@causal/mfa-frontend/totp-element.js');
 
         $prefix = '';
         if ($tableName !== null) {
@@ -109,7 +103,6 @@ class TotpElement extends ParentTotpElementClass
         }
 
         $view->assignMultiple([
-            'typo3Version' => (new Typo3Version())->getMajorVersion(),
             'prefix' => $prefix,
             'isEnabled' => $isEnabled,
             'totpSecret' => $this->getTotpSecret(),

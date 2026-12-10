@@ -79,16 +79,12 @@ class CheckboxElement extends ParentCheckboxElementClass
         }
 
         $itePA['fieldConf']['config'] = [
-            'items' => $typo3Version >= 12
-                ? [
-                    [
-                        'label' => '',
-                        'value' => '',
-                    ],
-                ]
-                : [
-                    ['', ''],
+            'items' => [
+                [
+                    'label' => '',
+                    'value' => '',
                 ],
+            ],
         ];
 
         $data = [
