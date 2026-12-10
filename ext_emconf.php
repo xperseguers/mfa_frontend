@@ -2,15 +2,13 @@
 
 /***************************************************************
  * Extension Manager/Repository config file for ext "mfa_frontend".
- *
- * Auto generated 19-10-2023 18:22
  ***************************************************************/
 
 $EM_CONF[$_EXTKEY] = [
     'title' => 'MFA Frontend',
     'description' => 'Enable MFA (Multi-Factor Authentication) for Frontend accounts.',
     'category' => 'services',
-    'version' => '2.0.0',
+    'version' => '2.1.0-dev',
     'state' => 'stable',
     'createDirs' => '',
     'author' => 'Xavier Perseguers',

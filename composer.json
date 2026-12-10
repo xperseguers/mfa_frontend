@@ -56,12 +56,12 @@
   },
   "extra": {
     "branch-alias": {
-      "dev-main": "2.0.x-dev",
+      "dev-main": "2.1.x-dev",
       "dev-feature/TYPO3v10": "1.1.x-dev"
     },
     "typo3/cms": {
       "extension-key": "mfa_frontend",
-      "version": "2.0.0",
+      "version": "2.1.0-dev",
       "Package": {
         "providesPackages": {}
       }
