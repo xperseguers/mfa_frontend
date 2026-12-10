@@ -21,9 +21,9 @@ use Causal\MfaFrontend\Domain\SecretFactory;
 use Causal\MfaFrontend\Handler\TotpSetupHandler;
 use Causal\MfaFrontend\Hook\DataHandler;
 use Causal\MfaFrontend\Service\MfaAuthenticationService;
+use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Core\Upgrades\UpgradeWizardRegistry;
 use TYPO3\CMS\Install\Service\UpgradeWizardsService;
-use PHPUnit\Framework\Attributes\Test;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 /**
