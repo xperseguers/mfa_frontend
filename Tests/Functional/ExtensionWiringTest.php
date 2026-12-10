@@ -21,6 +21,7 @@ use Causal\MfaFrontend\Domain\SecretFactory;
 use Causal\MfaFrontend\Handler\TotpSetupHandler;
 use Causal\MfaFrontend\Hook\DataHandler;
 use Causal\MfaFrontend\Service\MfaAuthenticationService;
+use TYPO3\CMS\Install\Service\UpgradeWizardsService;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
@@ -29,7 +30,7 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 class ExtensionWiringTest extends FunctionalTestCase
 {
-    protected array $coreExtensionsToLoad = ['extbase', 'fluid', 'frontend'];
+    protected array $coreExtensionsToLoad = ['extbase', 'fluid', 'frontend', 'install'];
 
     protected array $testExtensionsToLoad = ['causal/mfa-frontend'];
 
@@ -50,6 +51,14 @@ class ExtensionWiringTest extends FunctionalTestCase
     public function authenticationServiceIsRegisteredForFrontend(): void
     {
         self::assertIsArray($GLOBALS['T3_SERVICES']['auth'][MfaAuthenticationService::class] ?? null);
+    }
+
+    #[Test]
+    public function pluginsUpgradeWizardIsRegistered(): void
+    {
+        $identifiers = array_column($this->get(UpgradeWizardsService::class)->getUpgradeWizardsList(), 'identifier');
+
+        self::assertContains('TxMfaFrontendPlugins', $identifiers);
     }
 
     #[Test]
