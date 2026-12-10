@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 /*
@@ -22,11 +23,13 @@ use TYPO3\CMS\Extbase\Validation\Validator\AbstractGenericObjectValidator;
 use TYPO3\CMS\Extbase\Validation\Validator\GenericObjectValidator;
 
 if ((new Typo3Version())->getMajorVersion() >= 12) {
-    class SetupFormValidator extends AbstractGenericObjectValidator {
+    class SetupFormValidator extends AbstractGenericObjectValidator
+    {
         use SetupFormValidatorPhp8Trait;
     }
 } else {
-    class SetupFormValidator extends GenericObjectValidator {
+    class SetupFormValidator extends GenericObjectValidator
+    {
         use SetupFormValidatorPhp8Trait;
     }
 }

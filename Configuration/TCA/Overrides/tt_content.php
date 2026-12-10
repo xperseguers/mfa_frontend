@@ -1,4 +1,5 @@
 <?php
+
 defined('TYPO3') || die();
 
 // Register Frontend plugins
@@ -6,7 +7,7 @@ defined('TYPO3') || die();
     'LLL:EXT:mfa_frontend/Resources/Private/Language/locallang_db.xlf:plugin.setup',
     'mfafrontend_setup',
     'extensions-mfafrontend-default',
-    'special'
+    'special',
 ], 'CType', 'mfa_frontend');
 
 $GLOBALS['TCA']['tt_content']['types']['mfafrontend_setup']['showitem'] = '

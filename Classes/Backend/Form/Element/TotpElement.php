@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 /*
@@ -28,23 +29,21 @@ use TYPO3\CMS\Core\Page\JavaScriptModuleInstruction;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Core\View\ViewFactoryData;
 use TYPO3\CMS\Core\View\ViewInterface;
-use TYPO3\CMS\Extbase\Validation\Validator\AbstractGenericObjectValidator;
-use TYPO3\CMS\Extbase\Validation\Validator\GenericObjectValidator;
 use TYPO3\CMS\Fluid\View\FluidViewFactory;
 use TYPO3\CMS\Fluid\View\StandaloneView;
 
 if ((new Typo3Version())->getMajorVersion() >= 13) {
-    abstract class ParentTotpElementClass extends AbstractFormElement {
+    abstract class ParentTotpElementClass extends AbstractFormElement
+    {
         public function __construct(
             protected readonly FluidViewFactory $viewFactory,
             protected readonly EventDispatcherInterface $eventDispatcher,
             protected readonly SecretFactory $secretFactory
-        )
-        {
-        }
+        ) {}
     }
 } else {
-    abstract class ParentTotpElementClass extends AbstractFormElement {
+    abstract class ParentTotpElementClass extends AbstractFormElement
+    {
         protected EventDispatcherInterface $eventDispatcher;
         protected SecretFactory $secretFactory;
 
@@ -97,7 +96,7 @@ class TotpElement extends ParentTotpElementClass
             $resultArray['javaScriptModules'][] = JavaScriptModuleInstruction::create('@causal/mfa-frontend/totp-element.js');
         } else {
             $resultArray['requireJsModules']['locationMap'] = [
-                'TYPO3/CMS/MfaFrontend/Backend/TotpElement' => 'function(TotpElement) {}'
+                'TYPO3/CMS/MfaFrontend/Backend/TotpElement' => 'function(TotpElement) {}',
             ];
         }
 

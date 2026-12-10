@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 /*
@@ -22,9 +23,7 @@ use Psr\EventDispatcher\EventDispatcherInterface;
 use TYPO3\CMS\Backend\Form\FormDataProvider\AbstractDatabaseRecordProvider;
 use TYPO3\CMS\Backend\Form\FormDataProviderInterface;
 
-class TotpEditRow
-    extends AbstractDatabaseRecordProvider
-    implements FormDataProviderInterface
+class TotpEditRow extends AbstractDatabaseRecordProvider implements FormDataProviderInterface
 {
     use MfaFieldTrait;
 

@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 /*
@@ -20,9 +21,8 @@ use Causal\MfaFrontend\Domain\Immutable\TotpSecret;
 
 class SecretFactory
 {
-    protected int $secretLength;
-
     protected const BASE32_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+    protected int $secretLength;
 
     /**
      * @param int $secretLength Length of the encoded string, as such, it must be divisible by 8

@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 /*
@@ -50,8 +51,7 @@ class DataHandler
         string $table,
         $id,
         \TYPO3\CMS\Core\DataHandling\DataHandler $pObj
-    ): void
-    {
+    ): void {
         $event = new CollectAllowedTablesEvent([
             'fe_users',
         ]);
@@ -95,8 +95,7 @@ class DataHandler
         string $table,
         int $id,
         \TYPO3\CMS\Core\DataHandling\DataHandler $dataHandler
-    ): PreprocessFieldArrayDto
-    {
+    ): PreprocessFieldArrayDto {
         return GeneralUtility::makeInstance(
             PreprocessFieldArrayDto::class,
             $fieldArray,

@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 /*
@@ -64,8 +65,7 @@ class SetupController extends ActionController
         SetupFormValidator $setupFormValidator,
         SecretFactory $secretFactory,
         Context $context
-    )
-    {
+    ) {
         $this->frontendUserRepository = $frontendUserRepository;
         $this->setupFormValidator = $setupFormValidator;
         $this->secretFactory = $secretFactory;

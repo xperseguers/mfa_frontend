@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 /*
@@ -33,8 +34,7 @@ class PreprocessFieldArrayDto
         string $table,
         int $id,
         DataHandler $dataHandler
-    )
-    {
+    ) {
         $this->fieldArray = &$fieldArray;
         $this->table = $table;
         $this->id = $id;

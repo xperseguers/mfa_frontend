@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 /*
@@ -35,7 +36,7 @@ final class TotpSecret
      */
     public function __construct(string $issuer, string $accountName, string $secretKey)
     {
-        if (strpos($issuer . $accountName, ':') !== false) {
+        if (str_contains($issuer . $accountName, ':')) {
             throw new \InvalidArgumentException(
                 'Neither the \'issuer\' parameter nor the \'accountName\' parameter may contain a colon.'
             );

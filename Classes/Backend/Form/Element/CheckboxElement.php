@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 /*
@@ -16,7 +17,6 @@ declare(strict_types=1);
 
 namespace Causal\MfaFrontend\Backend\Form\Element;
 
-use Causal\MfaFrontend\Domain\SecretFactory;
 use Causal\MfaFrontend\Event\DisableTotpEvent;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use TYPO3\CMS\Backend\Form\Element\AbstractFormElement;
@@ -26,15 +26,15 @@ use TYPO3\CMS\Core\Information\Typo3Version;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 if ((new Typo3Version())->getMajorVersion() >= 13) {
-    abstract class ParentCheckboxElementClass extends AbstractFormElement {
+    abstract class ParentCheckboxElementClass extends AbstractFormElement
+    {
         public function __construct(
             protected readonly EventDispatcherInterface $eventDispatcher
-        )
-        {
-        }
+        ) {}
     }
 } else {
-    abstract class ParentCheckboxElementClass extends AbstractFormElement {
+    abstract class ParentCheckboxElementClass extends AbstractFormElement
+    {
         protected EventDispatcherInterface $eventDispatcher;
 
         public function __construct(NodeFactory $nodeFactory, array $data)
