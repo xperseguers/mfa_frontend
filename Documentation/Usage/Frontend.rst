@@ -68,3 +68,29 @@ Now visit that page in the Frontend and you should see the plugin:
 
 .. image:: Images/plugin-setup.png
    :alt: Configuration plugin for an logged-in user
+
+
+.. _usage-frontend-lockout:
+
+Brute-force protection
+^^^^^^^^^^^^^^^^^^^^^^
+
+Failed one-time password verifications at login are counted. After
+:php:`maxFailedAttempts` consecutive failures (default: 5) the user is locked out
+for :php:`lockoutDuration` minutes (default: 15): even a valid code is rejected
+during that period and does not extend it. A successful login resets the
+counter. Set :php:`maxFailedAttempts` to 0 to disable the lockout. Both settings
+are available in the extension configuration.
+
+
+.. _usage-frontend-session-proof:
+
+Proof of MFA in the session
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+When a user logs in with a one-time password, the time of the login is stored in
+the session of that user (key :php:`mfa_frontend.authenticated_at`). Extensions
+such as EXT:mfa_protect use it to know that *this very session* has been
+verified with MFA, rather than trusting the last time the user *ever* used a
+code (which could be exploited with a stolen session).
+

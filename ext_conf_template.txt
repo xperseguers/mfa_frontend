@@ -1,0 +1,5 @@
+# cat=basic; type=int+; label=Maximum failed attempts: Number of consecutive failed one-time password verifications after which the user is locked out. Use 0 to disable the lockout.
+maxFailedAttempts = 5
+
+# cat=basic; type=int+; label=Lockout duration (minutes): For how long a user stays locked out after too many failed attempts.
+lockoutDuration = 15

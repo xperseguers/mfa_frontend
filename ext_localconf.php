@@ -36,6 +36,10 @@ defined('TYPO3') || die();
     $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processDatamapClass'][]
         = \Causal\MfaFrontend\Hook\DataHandler::class;
 
+    // Tell the session the user logged in with MFA (proof read by EXT:mfa_protect)
+    $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_userauth.php']['postUserLookUp'][]
+        = \Causal\MfaFrontend\Hook\PostUserLookUp::class . '->markSessionAsAuthenticated';
+
     $GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['nodeRegistry'][1717417070] = [
         'nodeName' => 'MfaFrontendEnable',
         'priority' => 40,
