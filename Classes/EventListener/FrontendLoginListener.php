@@ -62,7 +62,16 @@ final class FrontendLoginListener
             'hasError' => $this->getPostedValue($request, 'mfa-frontend-otp') !== ''
                 && $this->getPostedValue($request, 'user') === '',
         ]);
-        $view->getRenderingContext()->setControllerAction('SecondFactor');
+
+        $renderingContext = $view->getRenderingContext();
+        // Lowest priority: used if the TypoScript of this extension is not included
+        // and the website does not provide its own template
+        $templatePaths = $renderingContext->getTemplatePaths();
+        $templatePaths->setTemplateRootPaths(array_merge(
+            ['EXT:mfa_frontend/Resources/Private/EXT_felogin/Templates/'],
+            $templatePaths->getTemplateRootPaths()
+        ));
+        $renderingContext->setControllerAction('SecondFactor');
     }
 
     /**
