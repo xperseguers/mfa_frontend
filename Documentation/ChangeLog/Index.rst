@@ -12,9 +12,10 @@ For more details,
 =======  ======================================================
 Version  Changes
 =======  ======================================================
-2.1.x    Brute-force lockout at login, proof of MFA stored in
-         the session. Drop support for TYPO3 11 LTS, only support TYPO3 12
-         LTS and beyond
+2.1.x    Optional login in two steps, asking for the one-time
+         password only if needed. Brute-force lockout at login,
+         proof of MFA stored in the session. Drop support for
+         TYPO3 11 LTS, only support TYPO3 12 LTS and beyond
 2.0.x    Dedicated CType for the setup of MFA, will allow
          compatibility with TYPO3 14 LTS and beyond
 1.3.x    Compatibility with TYPO3 11 LTS - 13 LTS

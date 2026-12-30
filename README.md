@@ -18,6 +18,8 @@ Robin "codeFareith" von den Bergen for the inspiration!
 ## Current features
 
 - Support for Google Authenticator or similar applications (TOTP).
+- Login with a single form or in two steps, asking for the one-time password only
+  to users having enabled MFA.
 - Plugin to add/remove TOTP setup to one's profile (`fe_users`).
 - Support for removing MFA protection for a given user ("administrator mode")
   as any larger TYPO3 installation will have for sure a few users who will
