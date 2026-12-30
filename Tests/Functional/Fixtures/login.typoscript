@@ -1,0 +1,39 @@
+page = PAGE
+page {
+    config.disableAllHeaderCode = 1
+
+    10 = COA_INT
+    10 {
+        10 = TEXT
+        10.data = context:frontend.user:id
+        10.ifEmpty = 0
+        10.wrap = <p>user:|</p>
+    }
+
+    20 = CONTENT
+    20 {
+        table = tt_content
+        select.orderBy = sorting
+    }
+}
+
+tt_content = CASE
+tt_content.key.field = CType
+tt_content.felogin_login = EXTBASEPLUGIN
+tt_content.felogin_login {
+    extensionName = Felogin
+    pluginName = Login
+}
+
+plugin.tx_felogin_login.settings {
+    pages = 1
+    showPermaLogin = 1
+}
+
+# A login error usually redirects to another page
+[traverse(request.getParsedBody(), 'test-redirect') == '1']
+    plugin.tx_felogin_login.settings {
+        redirectMode = loginError
+        redirectPageLoginError = 2
+    }
+[end]

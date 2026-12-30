@@ -10,7 +10,7 @@ defined('TYPO3') || die();
         [
             'title' => 'Google Authenticator',
             'description' => 'Enable Google 2FA for frontend login',
-            'subtype' => 'authUserFE',
+            'subtype' => 'getUserFE,authUserFE',
             'available' => true,
             'priority' => 80,
             'quality' => 80,

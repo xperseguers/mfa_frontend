@@ -39,12 +39,14 @@
                 <f:form.password name="pass" additionalAttributes="{required: 'required', autocomplete: 'current-password'}" id="tx-felogin-input-password"/>
             </label>
         </div>
-        <div>
-            <label for="tx-felogin-input-otp">
-                <f:translate key="otp" extensionName="mfa_frontend"/>
-                <f:form.textfield name="mfa-frontend-otp" pattern="[0-9]*" additionalAttributes="{inputmode: 'numeric', autocomplete: 'one-time-code'}" id="tx-felogin-input-otp"/>
-            </label>
-        </div>
+        <f:if condition="!{isTwoStepLogin}">
+            <div>
+                <label for="tx-felogin-input-otp">
+                    <f:translate key="otp" extensionName="mfa_frontend"/>
+                    <f:form.textfield name="mfa-frontend-otp" pattern="[0-9]*" additionalAttributes="{inputmode: 'numeric', autocomplete: 'one-time-code'}" id="tx-felogin-input-otp"/>
+                </label>
+            </div>
+        </f:if>
 
         <f:if condition="{permaloginStatus} > -1">
             <div>

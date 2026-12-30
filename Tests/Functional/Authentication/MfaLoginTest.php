@@ -22,6 +22,7 @@ use Causal\MfaFrontend\Hook\PostUserLookUp;
 use Causal\MfaFrontend\Service\MfaAuthenticationService;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Core\Authentication\Mfa\Provider\Totp;
+use TYPO3\CMS\Core\Crypto\PasswordHashing\PasswordHashFactory;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Http\ServerRequest;
 use TYPO3\CMS\Core\Session\UserSessionManager;
@@ -35,6 +36,7 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 class MfaLoginTest extends FunctionalTestCase
 {
     private const SECRET = 'JBSWY3DPEHPK3PXP';
+    private const PASSWORD = 'correct horse';
 
     protected array $coreExtensionsToLoad = ['extbase', 'fluid', 'frontend', 'install'];
 
@@ -68,6 +70,16 @@ class MfaLoginTest extends FunctionalTestCase
 
         self::assertSame(2, $this->getMfa($uid)['totp']['attempts']);
         self::assertNull(VerifiedLogins::consume('fe_users', $uid));
+    }
+
+    #[Test]
+    public function invalidCodeIsNotCountedIfThePasswordIsWrong(): void
+    {
+        $uid = $this->createUser();
+
+        self::assertSame(MfaAuthenticationService::FAIL_AND_STOP, $this->authenticate($uid, '000000', 'wrong'));
+
+        self::assertSame(0, $this->getMfa($uid)['totp']['attempts']);
     }
 
     #[Test]
@@ -160,7 +172,7 @@ class MfaLoginTest extends FunctionalTestCase
         (new \ReflectionProperty($object, $property))->setValue($object, $value);
     }
 
-    private function authenticate(int $uid, string $otp): int
+    private function authenticate(int $uid, string $otp, string $password = self::PASSWORD): int
     {
         $record = $this->get(ConnectionPool::class)
             ->getConnectionForTable('fe_users')
@@ -168,10 +180,16 @@ class MfaLoginTest extends FunctionalTestCase
             ->fetchAssociative();
 
         $service = new MfaAuthenticationService();
-        $service->db_user = ['table' => 'fe_users'];
-        $service->authInfo = [
-            'request' => (new ServerRequest('https://example.com/', 'POST'))->withParsedBody(['mfa-frontend-otp' => $otp]),
-        ];
+        $service->initAuth(
+            'authUserFE',
+            ['status' => 'login', 'uname' => 'john', 'uident' => $password, 'uident_text' => $password],
+            [
+                'db_user' => ['table' => 'fe_users'],
+                'REMOTE_ADDR' => '127.0.0.1',
+                'request' => (new ServerRequest('https://example.com/', 'POST'))->withParsedBody(['mfa-frontend-otp' => $otp]),
+            ],
+            new FrontendUserAuthentication()
+        );
 
         return $service->authUser($record);
     }
@@ -189,6 +207,7 @@ class MfaLoginTest extends FunctionalTestCase
         $connection->insert('fe_users', [
             'pid' => 1,
             'username' => 'john',
+            'password' => (new PasswordHashFactory())->getDefaultHashInstance('FE')->getHashedPassword(self::PASSWORD),
             'mfa_frontend' => json_encode(['totp' => $totp]),
         ]);
 

@@ -15,3 +15,14 @@ services:
 
   Causal\MfaFrontend\Handler\TotpSetupHandler:
     public: true
+
+  Causal\MfaFrontend\EventListener\FrontendLoginListener:
+    tags:
+      - name: event.listener
+        identifier: 'causal/mfa_frontend/second-factor'
+        method: 'modifyLoginFormView'
+        event: TYPO3\CMS\FrontendLogin\Event\ModifyLoginFormViewEvent
+      - name: event.listener
+        identifier: 'causal/mfa_frontend/second-factor-redirect'
+        method: 'beforeRedirect'
+        event: TYPO3\CMS\FrontendLogin\Event\BeforeRedirectEvent
