@@ -9,12 +9,6 @@
 This extension adds support for Multi-Factor Authentication (MFA) to TYPO3's
 Frontend.
 
-It has been initially inspired by the extension
-[[codeFareith] Google Authenticator](https://extensions.typo3.org/extension/cf_google_authenticator),
-but it has been rewritten and extended as that former extension was not
-actively maintained anymore. Thanks to the original author
-Robin "codeFareith" von den Bergen for the inspiration!
-
 ## Current features
 
 - Support for Google Authenticator or similar applications (TOTP).
