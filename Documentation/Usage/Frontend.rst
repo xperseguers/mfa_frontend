@@ -185,3 +185,12 @@ such as EXT:mfa_protect use it to know that *this very session* has been
 verified with MFA, rather than trusting the last time the user *ever* used a
 code (which could be exploited with a stolen session).
 
+
+.. _usage-frontend-one-time:
+
+One-time use of the code
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+A one-time password is accepted only once at login, and no older one afterwards
+(:rfc:`6238`). A user who logs in twice within a few seconds, for instance on
+two websites, needs to wait for the next code shown by the authenticator app.

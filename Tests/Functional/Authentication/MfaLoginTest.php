@@ -61,6 +61,40 @@ class MfaLoginTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function codeIsAcceptedOnlyOnce(): void
+    {
+        $uid = $this->createUser();
+        $code = $this->validCode();
+
+        self::assertSame(MfaAuthenticationService::AUTH_SUCCEED_AND_PROCEED, $this->authenticate($uid, $code));
+        self::assertSame(MfaAuthenticationService::FAIL_AND_STOP, $this->authenticate($uid, $code));
+        self::assertSame(0, $this->getMfa($uid)['totp']['attempts']);
+    }
+
+    #[Test]
+    public function olderCodeIsRefusedOnceANewerOneHasBeenUsed(): void
+    {
+        $uid = $this->createUser();
+
+        self::assertSame(MfaAuthenticationService::AUTH_SUCCEED_AND_PROCEED, $this->authenticate($uid, $this->validCode()));
+        self::assertSame(MfaAuthenticationService::FAIL_AND_STOP, $this->authenticate($uid, $this->validCode(-1)));
+    }
+
+    #[Test]
+    public function wrongPasswordDoesNotUseUpTheCode(): void
+    {
+        $uid = $this->createUser();
+        $code = $this->validCode();
+
+        // The password service refuses the login afterwards
+        $this->authenticate($uid, $code, 'wrong');
+        self::assertNull(VerifiedLogins::consume('fe_users', $uid));
+
+        self::assertSame(MfaAuthenticationService::AUTH_SUCCEED_AND_PROCEED, $this->authenticate($uid, $code));
+        self::assertNotNull(VerifiedLogins::consume('fe_users', $uid));
+    }
+
+    #[Test]
     public function invalidCodeIncreasesAttempts(): void
     {
         $uid = $this->createUser();
@@ -227,8 +261,8 @@ class MfaLoginTest extends FunctionalTestCase
         return json_decode((string)$json, true);
     }
 
-    private function validCode(): string
+    private function validCode(int $offset = 0): string
     {
-        return (new Totp(self::SECRET, 'sha1'))->generateTotp((int)floor(time() / 30));
+        return (new Totp(self::SECRET, 'sha1'))->generateTotp((int)floor(time() / 30) + $offset);
     }
 }

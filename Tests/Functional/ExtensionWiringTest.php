@@ -17,6 +17,7 @@ declare(strict_types=1);
 
 namespace Causal\MfaFrontend\Tests\Functional;
 
+use Causal\MfaFrontend\Backend\Form\FormDataProvider\TotpEditRow;
 use Causal\MfaFrontend\Domain\SecretFactory;
 use Causal\MfaFrontend\Handler\TotpSetupHandler;
 use Causal\MfaFrontend\Hook\DataHandler;
@@ -65,6 +66,15 @@ class ExtensionWiringTest extends FunctionalTestCase
         }
 
         self::assertContains('TxMfaFrontendPlugins', $identifiers);
+    }
+
+    #[Test]
+    public function formDataProviderIsRegistered(): void
+    {
+        self::assertArrayHasKey(
+            TotpEditRow::class,
+            $GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['formDataGroup']['tcaDatabaseRecord']
+        );
     }
 
     #[Test]

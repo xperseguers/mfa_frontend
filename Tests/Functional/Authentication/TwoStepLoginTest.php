@@ -171,6 +171,25 @@ class TwoStepLoginTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function codeIsAcceptedOnlyOnce(): void
+    {
+        $code = $this->validCode();
+        $this->submitCode($this->submitPassword('john'), $code);
+        self::assertSame(1, $this->getLoggedInUserId());
+
+        $this->cookies = [];
+        $page = $this->submitCode($this->submitPassword('john'), $code);
+
+        self::assertStringContainsString('role="alert"', $page);
+        self::assertSame(0, $this->getLoggedInUserId());
+        self::assertSame(0, $this->getTotp()['attempts']);
+
+        $this->submitCode($page, $this->validCode(1));
+
+        self::assertSame(1, $this->getLoggedInUserId());
+    }
+
+    #[Test]
     public function tooManyInvalidCodesLockTheUserOut(): void
     {
         $page = $this->submitPassword('john');
@@ -419,9 +438,9 @@ class TwoStepLoginTest extends FunctionalTestCase
         return json_decode((string)$mfa, true)['totp'];
     }
 
-    private function validCode(): string
+    private function validCode(int $offset = 0): string
     {
-        return (new Totp(self::SECRET, 'sha1'))->generateTotp((int)floor($GLOBALS['EXEC_TIME'] / 30));
+        return (new Totp(self::SECRET, 'sha1'))->generateTotp((int)floor($GLOBALS['EXEC_TIME'] / 30) + $offset);
     }
 
     private function invalidCode(): string

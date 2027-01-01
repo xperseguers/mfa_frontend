@@ -16,6 +16,7 @@ Version  Changes
            password only if needed.
          - Brute-force lockout at login, proof of MFA stored in
            the session.
+         - A one-time password is accepted only once at login.
          - Drop support for TYPO3 11 LTS, only support
            TYPO3 12 LTS and beyond.
 2.0.x    Dedicated CType for the setup of MFA, will allow

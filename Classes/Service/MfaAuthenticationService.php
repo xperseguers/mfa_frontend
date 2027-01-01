@@ -104,8 +104,15 @@ class MfaAuthenticationService extends AuthenticationService
             return static::FAIL_AND_STOP;
         }
 
-        if ($this->isValidOneTimePassword($mfa, $otp)) {
-            $this->registerSuccess($user, $mfa);
+        $timeStep = $this->getTimeStep($mfa, $otp);
+        if ($timeStep !== null) {
+            if ($this->isAlreadyUsed($mfa, $timeStep)) {
+                return static::FAIL_AND_STOP;
+            }
+            // A mistyped password must not use up the one-time password
+            if ($this->isPasswordAccepted($user)) {
+                $this->registerSuccess($user, $mfa, $timeStep);
+            }
             // The password still needs to be verified by the other services
             return static::AUTH_SUCCEED_AND_PROCEED;
         }
@@ -152,9 +159,14 @@ class MfaAuthenticationService extends AuthenticationService
             return static::FAIL_AND_STOP;
         }
 
-        if ($this->isValidOneTimePassword($mfa, $otp)) {
+        $timeStep = $this->getTimeStep($mfa, $otp);
+        if ($timeStep !== null) {
+            if ($this->isAlreadyUsed($mfa, $timeStep)) {
+                // Not counted as a failed attempt, this is typically a form submitted twice
+                return static::FAIL_AND_STOP;
+            }
             PendingLogin::clear($this->pObj);
-            $this->registerSuccess($user, $mfa);
+            $this->registerSuccess($user, $mfa, $timeStep);
             // The password has been verified as well: do not ask the other services
             return static::AUTH_SUCCEED_AND_STOP;
         }
@@ -229,20 +241,31 @@ class MfaAuthenticationService extends AuthenticationService
     /**
      * @param array<string, mixed> $mfa
      */
-    protected function isValidOneTimePassword(array $mfa, mixed $otp): bool
+    protected function getTimeStep(array $mfa, mixed $otp): ?int
     {
-        return $this->verifyOneTimePassword(
+        return $this->getTimeStepOfOneTimePassword(
             $mfa['totp']['secret'] ?? '',
             is_string($otp) ? str_replace(' ', '', $otp) : ''
         );
     }
 
     /**
+     * A one-time password is accepted only once, and none older than the last accepted one (RFC 6238).
+     *
+     * @param array<string, mixed> $mfa
+     */
+    protected function isAlreadyUsed(array $mfa, int $timeStep): bool
+    {
+        return $timeStep <= (int)($mfa['totp']['lastTimeStep'] ?? 0);
+    }
+
+    /**
      * @param array<string, mixed> $user
      * @param array<string, mixed> $mfa
      */
-    protected function registerSuccess(array $user, array $mfa): void
+    protected function registerSuccess(array $user, array $mfa, int $timeStep): void
     {
+        $mfa['totp']['lastTimeStep'] = $timeStep;
         $mfa['totp']['lastUsed'] = $GLOBALS['EXEC_TIME'];
         $mfa['totp']['attempts'] = 0;
         $this->storeMfa($user, $mfa);
