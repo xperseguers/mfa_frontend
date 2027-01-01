@@ -11,25 +11,25 @@
         <source>One-time password</source>
         <target state="final">Password unica</target>
       </trans-unit>
-      <trans-unit id="secondFactor.header">
+      <trans-unit id="secondFactor.header" approved="yes">
         <source>Two-Factor Authentication</source>
-        <target state="needs-translation">Two-Factor Authentication</target>
+        <target state="final">Autenticazione a due fattori</target>
       </trans-unit>
-      <trans-unit id="secondFactor.message">
+      <trans-unit id="secondFactor.message" approved="yes">
         <source>Enter the code displayed by your authenticator application.</source>
-        <target state="needs-translation">Enter the code displayed by your authenticator application.</target>
+        <target state="final">Inserisci il codice visualizzato dalla tua applicazione di autenticazione.</target>
       </trans-unit>
-      <trans-unit id="secondFactor.error">
+      <trans-unit id="secondFactor.error" approved="yes">
         <source>This code is not valid. Please try again with the code currently displayed by your authenticator application.</source>
-        <target state="needs-translation">This code is not valid. Please try again with the code currently displayed by your authenticator application.</target>
+        <target state="final">Questo codice non è valido. Riprova con il codice attualmente visualizzato dalla tua applicazione di autenticazione.</target>
       </trans-unit>
-      <trans-unit id="secondFactor.submit">
+      <trans-unit id="secondFactor.submit" approved="yes">
         <source>Verify</source>
-        <target state="needs-translation">Verify</target>
+        <target state="final">Verifica</target>
       </trans-unit>
-      <trans-unit id="secondFactor.cancel">
+      <trans-unit id="secondFactor.cancel" approved="yes">
         <source>Log in with another account</source>
-        <target state="needs-translation">Log in with another account</target>
+        <target state="final">Accedi con un altro account</target>
       </trans-unit>
       <trans-unit id="backend.disableAuthenticator" approved="yes">
         <source>To disable the Two-Factor Authentication, toggle the switch above off and enter a valid one-time password.</source>
