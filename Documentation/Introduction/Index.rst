@@ -18,6 +18,9 @@ MFA can be configured by editing a ``fe_users`` record in the TYPO3 Backend. A
 Frontend plugin is provided to allow users to configure their MFA settings
 themselves.
 
+The one-time password is either part of the login form or asked in a second step,
+only to users having enabled MFA (see :ref:`usage-frontend-loginmode`).
+
 .. note::
 
    This extension has been initially inspired by

@@ -49,5 +49,8 @@ class PostUserLookUp
 
         $user->setSessionData(self::SESSION_KEY, $timestamp);
         $user->storeSessionData();
+
+        // TYPO3 keeps the identifier of an anonymous session which already existed before the login
+        $user->enforceNewSessionId();
     }
 }

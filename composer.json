@@ -42,8 +42,12 @@
     "typo3/cms-extbase": "^12 || ^13 || ^14",
     "typo3/cms-fluid": "^12 || ^13 || ^14",
     "typo3/cms-install": "^12 || ^13 || ^14",
+    "typo3/cms-felogin": "^12 || ^13 || ^14",
     "typo3/cms-frontend": "^12 || ^13 || ^14",
     "typo3/testing-framework": "^8.3 || ^9.2"
+  },
+  "suggest": {
+    "typo3/cms-felogin": "Login form asking for the one-time password"
   },
   "autoload": {
     "psr-4": {

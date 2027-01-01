@@ -4,7 +4,7 @@
 ToggleTotpEvent
 ===============
 
-This event is triggered when some users uses the :ref:`usage-plugin-setup` to
+This event is triggered when some users uses the :ref:`usage-frontend-pluginsetup` to
 enable or disable the use of 2FA for their account.
 
 Listening to this event allows you e.g., to synchronize the MFA status with some

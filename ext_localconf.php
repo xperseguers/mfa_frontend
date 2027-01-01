@@ -10,7 +10,7 @@ defined('TYPO3') || die();
         [
             'title' => 'Google Authenticator',
             'description' => 'Enable Google 2FA for frontend login',
-            'subtype' => 'authUserFE',
+            'subtype' => 'getUserFE,authUserFE',
             'available' => true,
             'priority' => 80,
             'quality' => 80,
@@ -31,6 +31,13 @@ defined('TYPO3') || die();
         ],
         \TYPO3\CMS\Extbase\Utility\ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT
     );
+
+    // Extend the record with virtual fields when editing
+    $GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['formDataGroup']['tcaDatabaseRecord'][\Causal\MfaFrontend\Backend\Form\FormDataProvider\TotpEditRow::class] = [
+        'after' => [
+            \TYPO3\CMS\Backend\Form\FormDataProvider\DatabaseEditRow::class,
+        ],
+    ];
 
     // Register hooks into \TYPO3\CMS\Core\DataHandling\DataHandler
     $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processDatamapClass'][]

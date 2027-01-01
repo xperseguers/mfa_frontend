@@ -3,3 +3,6 @@ maxFailedAttempts = 5
 
 # cat=basic; type=int+; label=Lockout duration (minutes): For how long a user stays locked out after too many failed attempts.
 lockoutDuration = 15
+
+# cat=basic; type=options[Single form (username, password and one-time password)=singleForm,Two steps (one-time password asked only if needed)=twoStep]; label=Login mode: Whether the one-time password is part of the login form or asked in a second step to the users having enabled two-factor authentication.
+loginMode = singleForm

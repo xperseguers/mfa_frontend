@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace Causal\MfaFrontend\Traits;
 
 use TYPO3\CMS\Core\Authentication\Mfa\Provider\Totp;
+use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 trait VerifyOtpTrait
@@ -31,5 +32,28 @@ trait VerifyOtpTrait
         );
 
         return $totp->verifyTotp($oneTimePassword, 2);
+    }
+
+    /**
+     * Returns the time step (RFC 6238) the one-time password has been generated for, null if it is invalid.
+     * The same time steps as with verifyOneTimePassword() are accepted.
+     */
+    private function getTimeStepOfOneTimePassword(string $secret, string $oneTimePassword): ?int
+    {
+        $totp = GeneralUtility::makeInstance(
+            Totp::class,
+            $secret,
+            'sha1'
+        );
+        $timestamp = (int)GeneralUtility::makeInstance(Context::class)->getPropertyFromAspect('date', 'timestamp');
+        $currentTimeStep = intdiv($timestamp, 30);
+
+        foreach ([0, -1, 1] as $offset) {
+            if (hash_equals($totp->generateTotp($currentTimeStep + $offset), $oneTimePassword)) {
+                return $currentTimeStep + $offset;
+            }
+        }
+
+        return null;
     }
 }
